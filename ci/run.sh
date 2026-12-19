@@ -46,7 +46,7 @@ stage_preflight() {
     PY="$ROOT/.venv/bin/python"
   fi
   "$PY" -c 'import sys; assert sys.version_info >= (3, 10), sys.version; print(sys.version)' || return 1
-  if ! "$PY" -c 'import xxhash, prometheus_client, pytest, pyflakes, yaml, ascmhl' 2>/dev/null; then
+  if ! "$PY" -c 'import xxhash, prometheus_client, pytest, pyflakes, yaml' 2>/dev/null; then
     "$PY" -m pip install -q -r requirements.txt -r requirements-dev.txt || return 1
   fi
   command -v ffmpeg >/dev/null && ffmpeg -version | head -n 1 || echo "ffmpeg not found: e2e will fail"

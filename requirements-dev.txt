@@ -2,5 +2,5 @@
 pytest>=8
 pyflakes>=3
 PyYAML>=6
-ascmhl>=1.2
+ascmhl>=1.2; python_version >= "3.11"  # needs 3.11+; the interop tests skip without it
 pydantic>=2.6
