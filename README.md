@@ -3,7 +3,7 @@
 Plug in a camera card, get a verified copy you can trust and a review page for every clip.
 card-drop copies a card with xxHash checksums, writes an ASC MHL manifest only when every file
 matches, then probes each clip and writes a rough transcript with
-[subtitle-forge](../subtitle-forge). Each stage exports Prometheus metrics, and two SLOs
+[subtitle-forge](https://github.com/NoelKhan/subtitle-forge). Each stage exports Prometheus metrics, and two SLOs
 (card-to-review time and zero unverified offloads) are compiled into alert rules.
 
 ## Why
@@ -53,7 +53,7 @@ Commands: `offload`, `process`, `run` (offload then process), `verify`, `status`
   (so the two Python environments never mix), then the review index. A killed run resumes;
   a job gives up after 3 attempts.
 - `metrics.py` rebuilds counters and histograms from the job table, so they survive restarts.
-- `slo/card-drop.yaml` is compiled by [slo-compiler](../slo-compiler) into `slo/compiled/`;
+- `slo/card-drop.yaml` is compiled by [slo-compiler](https://github.com/NoelKhan/slo-compiler) into `slo/compiled/`;
   `slo/extra.rules.yml` pages on the first unverified offload. See
   [docs/runbook.md](docs/runbook.md).
 - `drills.py` injects faults into fixture cards and checks that card-drop refuses to call the
