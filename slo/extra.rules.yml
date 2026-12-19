@@ -1,0 +1,13 @@
+# The literal "zero unverified offloads" rule: page on the first offload that does not verify.
+groups:
+  - name: card-drop-invariants
+    rules:
+      - alert: CardDropUnverifiedOffload
+        expr: sum(increase(carddrop_offloads_total{job="card-drop",result!="verified"}[1h])) > 0
+        labels:
+          severity: page
+          service: card-drop
+          team: dit
+        annotations:
+          summary: A card offload did not verify. Do not format that card.
+          runbook_url: docs/runbook.md#unverified-offload

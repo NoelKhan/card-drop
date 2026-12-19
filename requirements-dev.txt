@@ -1,0 +1,6 @@
+# tests and CI (ascmhl is the ASC reference tool, used as an interop oracle)
+pytest>=8
+pyflakes>=3
+PyYAML>=6
+ascmhl>=1.2
+pydantic>=2.6

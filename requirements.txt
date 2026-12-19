@@ -1,0 +1,2 @@
+xxhash>=3.4
+prometheus_client>=0.20

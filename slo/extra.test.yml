@@ -1,0 +1,21 @@
+rule_files:
+  - extra.rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'carddrop_offloads_total{job="card-drop",result="verified"}'
+        values: '0+1x30'
+      - series: 'carddrop_offloads_total{job="card-drop",result="incomplete"}'
+        values: '0x10 1x20'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: CardDropUnverifiedOffload
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: CardDropUnverifiedOffload
+        exp_alerts:
+          - exp_labels: { severity: page, service: card-drop, team: dit }
+            exp_annotations:
+              summary: A card offload did not verify. Do not format that card.
+              runbook_url: docs/runbook.md#unverified-offload

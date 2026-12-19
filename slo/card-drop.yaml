@@ -1,0 +1,60 @@
+# SLOs for card-drop, compiled with slo-compiler (../slo-compiler) into slo/compiled/.
+# Metrics come from `card-drop metrics` (node_exporter textfile or --serve), scraped as job="card-drop".
+#
+# 1. Card-to-review: "p95 under 20 minutes per 10 minutes of footage". card-drop exports the
+#    normalised time carddrop_card_to_review_ratio (seconds to review-ready / seconds of footage),
+#    so the objective is 95% of cards at or under 2.0.
+# 2. Zero unverified offloads: every offload that ends mismatched or incomplete is a card that
+#    cannot be formatted. slo-compiler needs a target below 1, so the SLO is 99.99% with a 7d
+#    window, and slo/extra.rules.yml adds a page on the first one (the real "zero").
+apiVersion: openslo/v1
+kind: SLO
+metadata:
+  name: card-drop-card-to-review
+  displayName: card-drop card-to-review time
+  labels:
+    team: dit
+spec:
+  service: card-drop
+  description: Share of cards that reach review within 2x their footage duration.
+  timeWindow:
+    - duration: 7d
+      isRolling: true
+  objectives:
+    - displayName: 95% of cards review-ready within 20 min per 10 min of footage
+      target: 0.95
+  indicator:
+    latencyMetric:
+      histogram: carddrop_card_to_review_ratio
+      selector: '{job="card-drop"}'
+      threshold: 2
+  alerting:
+    pageFor: 2m
+    ticketFor: 15m
+    runbookUrl: docs/runbook.md#card-to-review
+---
+apiVersion: openslo/v1
+kind: SLO
+metadata:
+  name: card-drop-verified-offloads
+  displayName: card-drop verified offloads
+  labels:
+    team: dit
+spec:
+  service: card-drop
+  description: Share of finished offloads that verified end to end (xxHash match and ASC MHL written).
+  budgetingMethod: Occurrences
+  timeWindow:
+    - duration: 7d
+      isRolling: true
+  objectives:
+    - displayName: 99.99% of offloads verify
+      target: 0.9999
+  indicator:
+    ratioMetric:
+      bad: carddrop_offloads_total{job="card-drop",result!="verified"}
+      total: carddrop_offloads_total{job="card-drop"}
+  alerting:
+    pageFor: 1m
+    ticketFor: 15m
+    runbookUrl: docs/runbook.md#unverified-offload

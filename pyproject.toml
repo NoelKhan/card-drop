@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "card-drop"
+version = "0.1.0"
+description = "Verified camera-card offload with ASC MHL, per-clip transcripts and a card-to-review SLO."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Noel Khan" }]
+dependencies = ["xxhash>=3.4", "prometheus_client>=0.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyflakes>=3", "PyYAML>=6", "ascmhl>=1.2", "pydantic>=2.6"]
+
+[project.scripts]
+card-drop = "card_drop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 120

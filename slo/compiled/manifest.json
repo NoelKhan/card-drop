@@ -1,0 +1,139 @@
+{
+  "generator": "slo-compiler",
+  "version": "0.1.0",
+  "contract": 1,
+  "slos": [
+    {
+      "name": "card-drop-card-to-review",
+      "service": "card-drop",
+      "objective": 0.95,
+      "window": "7d",
+      "error_budget": 0.05,
+      "sli_type": "latency",
+      "recording_rules": [
+        "slo:sli_error:ratio_rate5m",
+        "slo:sli_error:ratio_rate30m",
+        "slo:sli_error:ratio_rate1h",
+        "slo:sli_error:ratio_rate2h",
+        "slo:sli_error:ratio_rate6h",
+        "slo:sli_error:ratio_rate1d",
+        "slo:sli_error:ratio_rate3d",
+        "slo:sli_error:ratio_rate7d",
+        "slo:objective:ratio",
+        "slo:error_budget:ratio",
+        "slo:error_budget_remaining:ratio"
+      ],
+      "alerts": [
+        {
+          "alert": "SLOErrorBudgetBurnPage",
+          "severity": "page",
+          "windows": [
+            {
+              "long": "1h",
+              "short": "5m",
+              "burn_rate": 14.4,
+              "threshold": 0.72
+            },
+            {
+              "long": "6h",
+              "short": "30m",
+              "burn_rate": 6,
+              "threshold": 0.3
+            }
+          ]
+        },
+        {
+          "alert": "SLOErrorBudgetBurnTicket",
+          "severity": "ticket",
+          "windows": [
+            {
+              "long": "1d",
+              "short": "2h",
+              "burn_rate": 3,
+              "threshold": 0.15
+            },
+            {
+              "long": "3d",
+              "short": "6h",
+              "burn_rate": 1,
+              "threshold": 0.05
+            }
+          ]
+        }
+      ],
+      "full_outage_page_within_minutes": 47,
+      "files": {
+        "rules": "rules/card-drop-card-to-review.rules.yml",
+        "tests": "tests/card-drop-card-to-review.test.yml",
+        "dashboard": "dashboards/card-drop-card-to-review.json",
+        "policy": "docs/card-drop-card-to-review.budget-policy.md"
+      }
+    },
+    {
+      "name": "card-drop-verified-offloads",
+      "service": "card-drop",
+      "objective": 0.9999,
+      "window": "7d",
+      "error_budget": 0.0001,
+      "sli_type": "ratio",
+      "recording_rules": [
+        "slo:sli_error:ratio_rate5m",
+        "slo:sli_error:ratio_rate30m",
+        "slo:sli_error:ratio_rate1h",
+        "slo:sli_error:ratio_rate2h",
+        "slo:sli_error:ratio_rate6h",
+        "slo:sli_error:ratio_rate1d",
+        "slo:sli_error:ratio_rate3d",
+        "slo:sli_error:ratio_rate7d",
+        "slo:objective:ratio",
+        "slo:error_budget:ratio",
+        "slo:error_budget_remaining:ratio"
+      ],
+      "alerts": [
+        {
+          "alert": "SLOErrorBudgetBurnPage",
+          "severity": "page",
+          "windows": [
+            {
+              "long": "1h",
+              "short": "5m",
+              "burn_rate": 14.4,
+              "threshold": 0.00144
+            },
+            {
+              "long": "6h",
+              "short": "30m",
+              "burn_rate": 6,
+              "threshold": 0.0006
+            }
+          ]
+        },
+        {
+          "alert": "SLOErrorBudgetBurnTicket",
+          "severity": "ticket",
+          "windows": [
+            {
+              "long": "1d",
+              "short": "2h",
+              "burn_rate": 3,
+              "threshold": 0.0003
+            },
+            {
+              "long": "3d",
+              "short": "6h",
+              "burn_rate": 1,
+              "threshold": 0.0001
+            }
+          ]
+        }
+      ],
+      "full_outage_page_within_minutes": 5,
+      "files": {
+        "rules": "rules/card-drop-verified-offloads.rules.yml",
+        "tests": "tests/card-drop-verified-offloads.test.yml",
+        "dashboard": "dashboards/card-drop-verified-offloads.json",
+        "policy": "docs/card-drop-verified-offloads.budget-policy.md"
+      }
+    }
+  ]
+}
